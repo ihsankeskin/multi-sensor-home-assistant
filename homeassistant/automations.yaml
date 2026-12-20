@@ -1,0 +1,84 @@
+# =====================================================================
+# Oturma Odası Multi-Sensör — Örnek Home Assistant Otomasyonları
+# Bu blokları Home Assistant -> Ayarlar -> Otomasyonlar (YAML düzenle)
+# veya automations.yaml dosyanıza ekleyebilirsiniz.
+#
+# Not: Entity ID'ler cihaz adına ("oturma_odasi_multisensor") göre
+# otomatik oluşur. Farklı bir cihaz adı verdiyseniz entity ID'leri güncelleyin.
+# =====================================================================
+
+# 1) Gece LCD arka ışığını kapat (23:30)
+- alias: "Oturma Odası LCD - Gece Işığı Kapat"
+  description: "Gece saatinde oturma odası LCD arka ışığını otomatik kapatır."
+  trigger:
+    - platform: time
+      at: "23:30:00"
+  action:
+    - service: switch.turn_off
+      target:
+        entity_id: switch.oturma_odasi_multisensor_lcd_arka_isik
+  mode: single
+
+# 2) Sabah LCD arka ışığını aç (07:30)
+- alias: "Oturma Odası LCD - Sabah Işığı Aç"
+  description: "Sabah saatinde oturma odası LCD arka ışığını otomatik açar."
+  trigger:
+    - platform: time
+      at: "07:30:00"
+  action:
+    - service: switch.turn_on
+      target:
+        entity_id: switch.oturma_odasi_multisensor_lcd_arka_isik
+  mode: single
+
+# 3) Hava kalitesi düştüğünde LCD'de uyarı göster ve telefona bildirim at
+- alias: "Oturma Odası - Hava Kalitesi Uyarısı"
+  description: "Hava kalitesi 2 dakika boyunca %45 altına düşerse LCD'de uyarı gösterir."
+  trigger:
+    - platform: numeric_state
+      entity_id: sensor.oturma_odasi_multisensor_hava_kalitesi_indeksi
+      below: 45
+      for:
+        minutes: 2
+  action:
+    - service: text.set_value
+      target:
+        entity_id: text.oturma_odasi_multisensor_lcd_ozel_satir_1
+      data:
+        value: "! HAVA KALITESI"
+    - service: text.set_value
+      target:
+        entity_id: text.oturma_odasi_multisensor_lcd_ozel_satir_2
+      data:
+        value: "Odayi havalandir"
+    - service: select.select_option
+      target:
+        entity_id: select.oturma_odasi_multisensor_lcd_ekran_modu
+      data:
+        option: "Ozel Mesaj"
+    - service: persistent_notification.create
+      data:
+        title: "Oturma Odası Hava Kalitesi Düşük"
+        message: "Hava kalitesi %45'in altına düştü. Odayı havalandırmanız önerilir."
+  mode: single
+
+# 4) Hava kalitesi normale dönünce LCD'yi tekrar Otomatik Döngüye al
+- alias: "Oturma Odası - Hava Kalitesi Normal"
+  description: "Hava kalitesi %60 üzerine çıkınca LCD ekranını tekrar Otomatik Döngü moduna döndürür."
+  trigger:
+    - platform: numeric_state
+      entity_id: sensor.oturma_odasi_multisensor_hava_kalitesi_indeksi
+      above: 60
+      for:
+        minutes: 2
+  condition:
+    - condition: state
+      entity_id: select.oturma_odasi_multisensor_lcd_ekran_modu
+      state: "Ozel Mesaj"
+  action:
+    - service: select.select_option
+      target:
+        entity_id: select.oturma_odasi_multisensor_lcd_ekran_modu
+      data:
+        option: "Otomatik Dongu"
+  mode: single

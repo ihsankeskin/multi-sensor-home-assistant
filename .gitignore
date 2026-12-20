@@ -1,0 +1,18 @@
+# Gizli bilgiler (Wi-Fi şifresi, API key, OTA şifresi) asla GitHub'a gönderilmez!
+esphome/secrets.yaml
+secrets.yaml
+
+# ESPHome derleme ve önbellek klasörleri
+.esphome/
+esphome/.esphome/
+*.bin
+*.elf
+
+# Python & sanal ortamlar
+.venv/
+venv/
+__pycache__/
+*.pyc
+
+# macOS
+.DS_Store
