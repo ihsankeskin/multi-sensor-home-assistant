@@ -16,7 +16,7 @@
   action:
     - service: switch.turn_off
       target:
-        entity_id: switch.oturma_odasi_multisensor_lcd_arka_isik
+        entity_id: switch.oturma_odasi_multi_sensor_lcd_arka_isik
   mode: single
 
 # 2) Sabah LCD arka ışığını aç (07:30)
@@ -28,7 +28,7 @@
   action:
     - service: switch.turn_on
       target:
-        entity_id: switch.oturma_odasi_multisensor_lcd_arka_isik
+        entity_id: switch.oturma_odasi_multi_sensor_lcd_arka_isik
   mode: single
 
 # 3) Hava kalitesi düştüğünde LCD'de uyarı göster ve telefona bildirim at
@@ -36,24 +36,24 @@
   description: "Hava kalitesi 2 dakika boyunca %45 altına düşerse LCD'de uyarı gösterir."
   trigger:
     - platform: numeric_state
-      entity_id: sensor.oturma_odasi_multisensor_hava_kalitesi_indeksi
+      entity_id: sensor.oturma_odasi_multi_sensor_hava_kalitesi_indeksi
       below: 45
       for:
         minutes: 2
   action:
     - service: text.set_value
       target:
-        entity_id: text.oturma_odasi_multisensor_lcd_ozel_satir_1
+        entity_id: text.oturma_odasi_multi_sensor_lcd_ozel_satir_1
       data:
         value: "! HAVA KALITESI"
     - service: text.set_value
       target:
-        entity_id: text.oturma_odasi_multisensor_lcd_ozel_satir_2
+        entity_id: text.oturma_odasi_multi_sensor_lcd_ozel_satir_2
       data:
         value: "Odayi havalandir"
     - service: select.select_option
       target:
-        entity_id: select.oturma_odasi_multisensor_lcd_ekran_modu
+        entity_id: select.oturma_odasi_multi_sensor_lcd_ekran_modu
       data:
         option: "Ozel Mesaj"
     - service: persistent_notification.create
@@ -67,18 +67,18 @@
   description: "Hava kalitesi %60 üzerine çıkınca LCD ekranını tekrar Otomatik Döngü moduna döndürür."
   trigger:
     - platform: numeric_state
-      entity_id: sensor.oturma_odasi_multisensor_hava_kalitesi_indeksi
+      entity_id: sensor.oturma_odasi_multi_sensor_hava_kalitesi_indeksi
       above: 60
       for:
         minutes: 2
   condition:
     - condition: state
-      entity_id: select.oturma_odasi_multisensor_lcd_ekran_modu
+      entity_id: select.oturma_odasi_multi_sensor_lcd_ekran_modu
       state: "Ozel Mesaj"
   action:
     - service: select.select_option
       target:
-        entity_id: select.oturma_odasi_multisensor_lcd_ekran_modu
+        entity_id: select.oturma_odasi_multi_sensor_lcd_ekran_modu
       data:
         option: "Otomatik Dongu"
   mode: single

@@ -366,8 +366,8 @@ display:
         } else {
           it.print(0, 0, "Basinc: ----hPa");
         }
-        if (!isnan(id(air_quality_index).state)) {
-          it.printf(0, 1, "Hava:%s %%%.0f", id(air_quality_status).state.c_str(), id(air_quality_index).state);
+        if (!isnan(id(air_quality_index).state) && id(air_quality_status).state != "Bekleniyor") {
+          it.printf(0, 1, "Hava:%.5s %%%.0f", id(air_quality_status).state.c_str(), id(air_quality_index).state);
         } else {
           it.print(0, 1, "Hava: Bekleniyor");
         }
