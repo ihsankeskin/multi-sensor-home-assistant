@@ -1,30 +1,31 @@
 # =====================================================================
-# Oturma Odası Multi-Sensör — Home Assistant Özel Dashboard Kartı
+# Oturma Odası Multi-Sensör — Sade Ana Dashboard Kartı
+#
+# Özellikler:
+# - Sadece anlık sensör değerleri ve hava kalitesi göstergesi (kalabalık ayarlar yok)
+# - Herhangi bir öğeye tıklayınca detaylı geçmiş & grafik alt sayfasına
+#   (/lovelace/oturma-odasi-detay) gider.
 #
 # Kurulum:
-# 1. Home Assistant -> Kontrol Paneli (Dashboard) -> Düzenle (kalem ikonu)
-# 2. "+ Kart Ekle" -> En altta "Manuel" (Manual) seçeneğini seçin
-# 3. Aşağıdaki YAML kodunu (type: vertical-stack satırından itibaren) yapıştırın
+# 1. Önce "homeassistant/helpers.yaml" içindeki yardımcıyı ve
+#    "homeassistant/detail-subview.yaml" alt sayfasını ekleyin.
+# 2. Ana Dashboard -> Düzenle -> "+ Kart Ekle" -> "Manuel" -> Bu kodu yapıştırın.
 #
-# Not: Hiçbir harici HACS eklentisi gerektirmez, tamamen yerleşik HA kartlarıdır.
-# Entity ID öneki cihazınızın "friendly_name" değerine göre
-# "oturma_odasi_multi_sensor_" olarak üretilir; farklıysa bul-değiştir yapın.
+# Not: Dashboard URL'niz "/lovelace" değilse (ör. "/dashboard-ev"),
+# navigation_path içindeki "/lovelace/oturma-odasi-detay" kısmını güncelleyin.
 # =====================================================================
 
 type: vertical-stack
 cards:
-  # 1) Başlık Kartı
+  # 1) Sade Başlık
   - type: markdown
     content: >-
-      ## 🛋️ Oturma Odası Multi-Sensör
+      ### 🛋️ Oturma Odası
+      {{ '🟢 Çevrimiçi' if is_state('binary_sensor.oturma_odasi_multi_sensor_baglanti_durumu', 'on') else '🔴 Çevrimdışı' }}
+      &nbsp;•&nbsp; Hava: **{{ states('sensor.oturma_odasi_multi_sensor_hava_kalitesi_durumu') }}**
+      &nbsp;•&nbsp; *Detay ve grafikler için dokunun →*
 
-      **Bağlantı:** {{ '🟢 Çevrimiçi' if is_state('binary_sensor.oturma_odasi_multi_sensor_baglanti_durumu', 'on') else '🔴 Çevrimdışı' }}
-      &nbsp;|&nbsp;
-      **Hava:** {{ states('sensor.oturma_odasi_multi_sensor_hava_kalitesi_durumu') }}
-      &nbsp;|&nbsp;
-      **Wi-Fi:** {{ states('sensor.oturma_odasi_multi_sensor_wi_fi_sinyal_gucu') }} dBm
-
-  # 2) Ana Sensör Karoları (2x2 Grid)
+  # 2) 2x2 Ana Sensör Karoları
   - type: grid
     columns: 2
     square: false
@@ -34,23 +35,35 @@ cards:
         name: İç Sıcaklık
         icon: mdi:home-thermometer
         color: deep-orange
+        tap_action:
+          action: navigate
+          navigation_path: /lovelace/oturma-odasi-detay
       - type: tile
         entity: sensor.oturma_odasi_multi_sensor_ic_nem
         name: İç Nem
         icon: mdi:water-percent
         color: blue
+        tap_action:
+          action: navigate
+          navigation_path: /lovelace/oturma-odasi-detay
       - type: tile
         entity: sensor.oturma_odasi_multi_sensor_dis_sicaklik
         name: Dış Sıcaklık
         icon: mdi:sun-thermometer
         color: cyan
+        tap_action:
+          action: navigate
+          navigation_path: /lovelace/oturma-odasi-detay
       - type: tile
         entity: sensor.oturma_odasi_multi_sensor_atmosfer_basinci
         name: Basınç
         icon: mdi:gauge
         color: purple
+        tap_action:
+          action: navigate
+          navigation_path: /lovelace/oturma-odasi-detay
 
-  # 3) Hava Kalitesi Göstergesi + İç-Dış Farkı
+  # 3) Hava Kalitesi Göstergesi + Özet
   - type: horizontal-stack
     cards:
       - type: gauge
@@ -63,6 +76,9 @@ cards:
           green: 75
           yellow: 45
           red: 0
+        tap_action:
+          action: navigate
+          navigation_path: /lovelace/oturma-odasi-detay
       - type: vertical-stack
         cards:
           - type: tile
@@ -70,66 +86,14 @@ cards:
             name: Hava Durumu
             icon: mdi:air-filter
             color: teal
+            tap_action:
+              action: navigate
+              navigation_path: /lovelace/oturma-odasi-detay
           - type: tile
             entity: sensor.oturma_odasi_multi_sensor_ic_dis_sicaklik_farki
             name: İç - Dış Fark
             icon: mdi:thermometer-lines
             color: amber
-
-  # 4) 16x2 LCD Ekran Kontrol Paneli
-  - type: entities
-    title: 📟 16x2 LCD Ekran Kontrolü
-    show_header_toggle: false
-    entities:
-      - entity: switch.oturma_odasi_multi_sensor_lcd_arka_isik
-        name: Arka Işık
-      - entity: select.oturma_odasi_multi_sensor_lcd_ekran_modu
-        name: Ekran Modu
-      - entity: text.oturma_odasi_multi_sensor_lcd_ozel_satir_1
-        name: Özel Mesaj (Satır 1)
-      - entity: text.oturma_odasi_multi_sensor_lcd_ozel_satir_2
-        name: Özel Mesaj (Satır 2)
-      - type: section
-        label: Otomatik Döngü Sayfaları
-      - entity: switch.oturma_odasi_multi_sensor_lcd_sayfa_sicaklik_nem
-        name: Sıcaklık & Nem Sayfası
-      - entity: switch.oturma_odasi_multi_sensor_lcd_sayfa_basinc_hava
-        name: Basınç & Hava Sayfası
-      - entity: switch.oturma_odasi_multi_sensor_lcd_sayfa_saat_tarih
-        name: Saat & Tarih Sayfası
-      - entity: switch.oturma_odasi_multi_sensor_lcd_sayfa_ozel_mesaj
-        name: Özel Mesaj Sayfası
-
-  # 5) 24 Saatlik Geçmiş Grafiği
-  - type: history-graph
-    title: 📈 24 Saatlik Değişim
-    hours_to_show: 24
-    entities:
-      - entity: sensor.oturma_odasi_multi_sensor_ic_sicaklik
-        name: İç Sıcaklık
-      - entity: sensor.oturma_odasi_multi_sensor_dis_sicaklik
-        name: Dış Sıcaklık
-      - entity: sensor.oturma_odasi_multi_sensor_ic_nem
-        name: İç Nem
-      - entity: sensor.oturma_odasi_multi_sensor_hava_kalitesi_indeksi
-        name: Hava Kalitesi (%)
-
-  # 6) MQ-135 Kalibrasyon ve Sistem Tanılama
-  - type: entities
-    title: ⚙️ Kalibrasyon & Sistem
-    show_header_toggle: false
-    entities:
-      - entity: sensor.oturma_odasi_multi_sensor_hava_kalitesi_mq135_ham_voltaj
-        name: MQ-135 Ham Voltaj
-      - entity: number.oturma_odasi_multi_sensor_mq135_temiz_hava_voltaji
-        name: Temiz Hava Baz Voltajı
-      - entity: number.oturma_odasi_multi_sensor_mq135_kirli_hava_voltaji
-        name: Kirli Hava Baz Voltajı
-      - type: section
-        label: Cihaz Bilgisi
-      - entity: sensor.oturma_odasi_multi_sensor_ip_adresi
-        name: IP Adresi
-      - entity: sensor.oturma_odasi_multi_sensor_calisma_suresi
-        name: Çalışma Süresi
-      - entity: button.oturma_odasi_multi_sensor_cihazi_yeniden_baslat
-        name: Cihazı Yeniden Başlat
+            tap_action:
+              action: navigate
+              navigation_path: /lovelace/oturma-odasi-detay

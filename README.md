@@ -7,7 +7,9 @@ NodeMCU v0.9 (ESP8266) tabanlı, Home Assistant ile yerel API (**ESPHome**) üze
 - [`esphome/oturma-odasi-multisensor.yaml`](esphome/oturma-odasi-multisensor.yaml) — NodeMCU v0.9 için tam ESPHome cihaz yazılımı
 - [`esphome/secrets.yaml.example`](esphome/secrets.yaml.example) — Wi-Fi, OTA ve API anahtarı şablonu
 - [`docs/baglanti-semasi.md`](docs/baglanti-semasi.md) — Mermaid blok şeması ve pin-pin kablolama rehberi
-- [`homeassistant/dashboard-card.yaml`](homeassistant/dashboard-card.yaml) — Home Assistant Dashboard için özel Lovelace kart arayüzü (HACS gerektirmez)
+- [`homeassistant/dashboard-card.yaml`](homeassistant/dashboard-card.yaml) — Sade ana Dashboard kartı (tıklayınca detay sayfasına gider)
+- [`homeassistant/detail-subview.yaml`](homeassistant/detail-subview.yaml) — Günlük / Haftalık / Aylık / Tüm Zamanlar grafik alt sayfası (Subview)
+- [`homeassistant/helpers.yaml`](homeassistant/helpers.yaml) — Zaman aralığı filtresi için Home Assistant yardımcısı (`input_select`)
 - [`homeassistant/automations.yaml`](homeassistant/automations.yaml) — Gece LCD ışığı kapatma ve hava kalitesi uyarısı otomasyonları
 
 ## Donanım Listesi

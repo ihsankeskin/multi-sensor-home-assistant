@@ -249,6 +249,7 @@ sensor:
     name: "Hava Kalitesi İndeksi"
     id: air_quality_index
     unit_of_measurement: "%"
+    state_class: measurement
     icon: "mdi:air-filter"
     update_interval: 15s
     lambda: |-
@@ -267,6 +268,7 @@ sensor:
     name: "İç-Dış Sıcaklık Farkı"
     id: temp_diff
     unit_of_measurement: "°C"
+    state_class: measurement
     icon: "mdi:thermometer-lines"
     update_interval: 30s
     lambda: |-

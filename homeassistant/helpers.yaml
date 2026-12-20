@@ -1,0 +1,30 @@
+# =====================================================================
+# Oturma Odası Multi-Sensör — Grafik Zaman Filtresi Yardımcısı (Helper)
+#
+# İki şekilde ekleyebilirsiniz:
+#
+# Yöntem A (Arayüzden — en kolay):
+#   Home Assistant -> Ayarlar -> Cihazlar ve Hizmetler -> Yardımcılar (Helpers)
+#   -> "+ Yardımcı Oluştur" -> "Açılır Liste" (Dropdown)
+#   - Ad: Oturma Odası Grafik Aralığı
+#     (Entity ID otomatik "input_select.oturma_odasi_grafik_araligi" olur)
+#   - Seçenekler:
+#       Günlük
+#       Haftalık
+#       Aylık
+#       Tüm Zamanlar
+#
+# Yöntem B (configuration.yaml üzerinden):
+#   Aşağıdaki bloğu configuration.yaml dosyanıza ekleyin ve HA'yı yeniden yükleyin.
+# =====================================================================
+
+input_select:
+  oturma_odasi_grafik_araligi:
+    name: "Oturma Odası Grafik Aralığı"
+    icon: mdi:calendar-range
+    initial: "Günlük"
+    options:
+      - "Günlük"
+      - "Haftalık"
+      - "Aylık"
+      - "Tüm Zamanlar"
