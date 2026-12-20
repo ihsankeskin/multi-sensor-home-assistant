@@ -178,6 +178,59 @@ number:
     step: 0.05
     initial_value: 2.5
 
+  # Canlı Sıcaklık & Nem Kalibrasyon Ofsetleri (HA -> Cihaz -> Yapılandırma)
+  - platform: template
+    name: "DHT11 Sıcaklık Ofseti"
+    id: dht_temp_offset
+    icon: "mdi:thermometer-plus"
+    entity_category: config
+    unit_of_measurement: "°C"
+    optimistic: true
+    restore_value: true
+    min_value: -10.0
+    max_value: 10.0
+    step: 0.1
+    initial_value: 0.0
+
+  - platform: template
+    name: "DHT11 Nem Ofseti"
+    id: dht_hum_offset
+    icon: "mdi:water-percent"
+    entity_category: config
+    unit_of_measurement: "%"
+    optimistic: true
+    restore_value: true
+    min_value: -20.0
+    max_value: 20.0
+    step: 1.0
+    initial_value: 0.0
+
+  - platform: template
+    name: "DS18B20 Sıcaklık Ofseti"
+    id: ds18b20_temp_offset
+    icon: "mdi:thermometer-plus"
+    entity_category: config
+    unit_of_measurement: "°C"
+    optimistic: true
+    restore_value: true
+    min_value: -10.0
+    max_value: 10.0
+    step: 0.1
+    initial_value: 0.0
+
+  - platform: template
+    name: "BMP180 Sıcaklık Ofseti"
+    id: bmp_temp_offset
+    icon: "mdi:thermometer-plus"
+    entity_category: config
+    unit_of_measurement: "°C"
+    optimistic: true
+    restore_value: true
+    min_value: -10.0
+    max_value: 10.0
+    step: 0.1
+    initial_value: 0.0
+
 # ==========================================
 # Cihaz Kontrol & Tanılama Butonları (HA)
 # ==========================================
@@ -206,9 +259,13 @@ sensor:
     temperature:
       name: "İç Sıcaklık"
       id: indoor_temp
+      filters:
+        - lambda: return x + id(dht_temp_offset).state;
     humidity:
       name: "İç Nem"
       id: indoor_hum
+      filters:
+        - lambda: return x + id(dht_hum_offset).state;
     update_interval: 30s
 
   # 2) DS18B20 - Dış Sıcaklık (D5 / GPIO14)
@@ -217,6 +274,8 @@ sensor:
     index: 0
     name: "Dış Sıcaklık"
     id: outdoor_temp
+    filters:
+      - lambda: return x + id(ds18b20_temp_offset).state;
     update_interval: 30s
 
   # 3) BMP180 - Basınç ve Sıcaklık (I2C - 0x77)
@@ -226,6 +285,8 @@ sensor:
     temperature:
       name: "BMP180 Sıcaklık"
       id: bmp_temp
+      filters:
+        - lambda: return x + id(bmp_temp_offset).state;
     pressure:
       name: "Atmosfer Basıncı"
       id: air_pressure
