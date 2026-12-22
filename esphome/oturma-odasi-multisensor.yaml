@@ -4,6 +4,10 @@ esphome:
 
 esp8266:
   board: nodemcu
+  restore_from_flash: true
+
+preferences:
+  flash_write_interval: 10s
 
 logger:
 
