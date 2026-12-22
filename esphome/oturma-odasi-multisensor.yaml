@@ -256,13 +256,14 @@ binary_sensor:
 # Sensörler
 # ==========================================
 sensor:
-  # 1) DHT11 - İç Sıcaklık ve Nem (D4 / GPIO2)
+  # 1) DHT11 - İç Nem (ana) ve Yedek Sıcaklık (D4 / GPIO2)
   - platform: dht
     pin: D4
     model: DHT11
     temperature:
-      name: "İç Sıcaklık"
-      id: indoor_temp
+      name: "DHT11 Sıcaklık"
+      id: dht_temp
+      entity_category: diagnostic
       filters:
         - lambda: return x + id(dht_temp_offset).state;
     humidity:
@@ -282,19 +283,19 @@ sensor:
       - lambda: return x + id(ds18b20_temp_offset).state;
     update_interval: 30s
 
-  # 3) BMP180 - Basınç ve Sıcaklık (I2C - 0x77)
+  # 3) BMP180 - Ana İç Sıcaklık (0.1°C hassasiyet) ve Atmosfer Basıncı (I2C - 0x77)
   - platform: bmp085
     i2c_id: bus_a
     address: 0x77
     temperature:
-      name: "BMP180 Sıcaklık"
-      id: bmp_temp
+      name: "İç Sıcaklık"
+      id: indoor_temp
       filters:
         - lambda: return x + id(bmp_temp_offset).state;
     pressure:
       name: "Atmosfer Basıncı"
       id: air_pressure
-    update_interval: 60s
+    update_interval: 30s
 
   # 4) MQ-135 - İç Mekan Hava Kalitesi (A0)
   # Not: 10k/20k gerilim bölücü kullanılıyorsa gerçek voltaj için multiply değerini kalibre edin.
